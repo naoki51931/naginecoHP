@@ -1,0 +1,20 @@
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Runtime data and backups
+/backups/
+/migration-backup/
+/acme/
+/.theme-live-edit/
+/wp-content/uploads/
+/wp-content/cache/
+Caddyfile.predns-internal
+Caddyfile.production-original
+*.orig
+*.bak
+*.sql
+*.sql.gz
+.DS_Store

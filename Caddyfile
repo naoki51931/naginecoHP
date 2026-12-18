@@ -1,0 +1,33 @@
+{
+	email hello@nagi-neco.com
+	auto_https disable_redirects
+}
+
+:80 {
+	redir https://nagi-neco.com{uri} permanent
+}
+
+http://nagi-neco.com, http://www.nagi-neco.com {
+	redir https://nagi-neco.com{uri} permanent
+}
+
+http://mail.nagi-neco.com {
+	@acme path /.well-known/acme-challenge/*
+	handle @acme {
+		root * /srv/acme
+		file_server
+	}
+
+	respond "Mail server" 200
+}
+
+nagi-neco.com, www.nagi-neco.com {
+	@www host www.nagi-neco.com
+	redir @www https://nagi-neco.com{uri} permanent
+
+	reverse_proxy wordpress:80
+}
+
+nagi-neconeco.com, www.nagi-neconeco.com {
+	redir https://nagi-neco.com{uri} permanent
+}
